@@ -12,6 +12,7 @@ class Puck {
     sf::Vector2i &offset;
 public:
     Puck(sf::Vector2i &ssize, sf::Vector2i &ofs);
+    int getSize() const;
 };
 
 

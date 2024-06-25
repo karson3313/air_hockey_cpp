@@ -79,6 +79,12 @@ build CMakeFiles/AirHockey.dir/AHMultiView.o: CXX_COMPILER__AirHockey_unscanned_
   OBJECT_DIR = CMakeFiles/AirHockey.dir
   OBJECT_FILE_DIR = CMakeFiles/AirHockey.dir
 
+build CMakeFiles/AirHockey.dir/AHController.o: CXX_COMPILER__AirHockey_unscanned_Debug /home/ksonka/AirHockey/AHController.cpp || cmake_object_order_depends_target_AirHockey
+  DEP_FILE = CMakeFiles/AirHockey.dir/AHController.o.d
+  FLAGS = -g -std=gnu++17 -fdiagnostics-color=always -Wall -Wextra -pedantic -Werror=return-type -Werror=parentheses -Werror=vla -Werror=array-bounds -Wcast-qual -Wmaybe-uninitialized
+  OBJECT_DIR = CMakeFiles/AirHockey.dir
+  OBJECT_FILE_DIR = CMakeFiles/AirHockey.dir
+
 
 # =============================================================================
 # Link build statements for EXECUTABLE target AirHockey
@@ -87,7 +93,7 @@ build CMakeFiles/AirHockey.dir/AHMultiView.o: CXX_COMPILER__AirHockey_unscanned_
 #############################################
 # Link the executable AirHockey
 
-build AirHockey: CXX_EXECUTABLE_LINKER__AirHockey_Debug CMakeFiles/AirHockey.dir/AHmain.o CMakeFiles/AirHockey.dir/AHManager.o CMakeFiles/AirHockey.dir/Puck.o CMakeFiles/AirHockey.dir/Stick.o CMakeFiles/AirHockey.dir/AHMultiView.o | /usr/lib/x86_64-linux-gnu/libsfml-graphics.so.2.5.1 /usr/lib/x86_64-linux-gnu/libsfml-window.so.2.5.1 /usr/lib/x86_64-linux-gnu/libsfml-system.so.2.5.1
+build AirHockey: CXX_EXECUTABLE_LINKER__AirHockey_Debug CMakeFiles/AirHockey.dir/AHmain.o CMakeFiles/AirHockey.dir/AHManager.o CMakeFiles/AirHockey.dir/Puck.o CMakeFiles/AirHockey.dir/Stick.o CMakeFiles/AirHockey.dir/AHMultiView.o CMakeFiles/AirHockey.dir/AHController.o | /usr/lib/x86_64-linux-gnu/libsfml-graphics.so.2.5.1 /usr/lib/x86_64-linux-gnu/libsfml-window.so.2.5.1 /usr/lib/x86_64-linux-gnu/libsfml-system.so.2.5.1
   FLAGS = -g
   LINK_FLAGS = -rdynamic
   LINK_LIBRARIES = /usr/lib/x86_64-linux-gnu/libsfml-graphics.so.2.5.1  /usr/lib/x86_64-linux-gnu/libsfml-window.so.2.5.1  /usr/lib/x86_64-linux-gnu/libsfml-system.so.2.5.1

@@ -4,3 +4,7 @@
     position = {screen_size.x/2, screen_size.y/2};
     size = 20;
 }
+
+int Puck::getSize() const {
+    return size;
+}
