@@ -11,8 +11,12 @@ puck(p), stick_up(s_u), stick_down(s_d), screen_size(ssize), offset(ofs) {
     p_shape.setTexture(&p_text);
     s_up.setSize(sf::Vector2f (float(s_u.getSize().x), float(s_u.getSize().y)));
     s_up.setPosition(float(s_u.getBeginPosition().x), float(s_u.getBeginPosition().y));
+    s_up_text.loadFromFile("../stick_up.png"); //source: Canva.com
+    s_up.setTexture(&s_up_text);
     s_down.setSize(sf::Vector2f (float(s_d.getSize().x), float(s_d.getSize().y)));
     s_down.setPosition(float(s_d.getBeginPosition().x), float(s_d.getBeginPosition().y));
+    s_down_text.loadFromFile("../stick_down.png"); //source: Canva.com
+    s_down.setTexture(&s_down_text);
     font.loadFromFile("../mokoto-mokoto-regular-glitch-mark-2-400.ttf"); //source: https://www.freepik.com/font/mokoto
     text.setFont(font);
 
@@ -21,6 +25,7 @@ puck(p), stick_up(s_u), stick_down(s_d), screen_size(ssize), offset(ofs) {
 void AHMultiView::draw(sf::RenderWindow& window) {
     s_up.setPosition(float(stick_up.getBeginPosition().x), float(stick_up.getBeginPosition().y));
     s_down.setPosition(float(stick_down.getBeginPosition().x), float(stick_down.getBeginPosition().y));
+    p_shape.setPosition(puck.getPosition());
     window.draw(back);
     window.draw(p_shape);
     window.draw(s_up);

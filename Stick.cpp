@@ -2,10 +2,10 @@
 
 Stick::Stick(sf::Vector2i &ssize, sf::Vector2i &ofs, sf::Vector2i beg) : screen_size(ssize), offset(ofs) {
     pos_begin = beg;
-    size.y = 5;
+    size.y = 10;
     size.x = 100;
     pos_end = {pos_begin.x + size.x, pos_begin.y + size.y};
-    speed = 200.0f;
+    speed = 300.0f;
 }
 
 void Stick::update(Direction dir, sf::Time time) {
@@ -26,4 +26,8 @@ sf::Vector2i Stick::getSize() {
 
 sf::Vector2i Stick::getBeginPosition() {
     return pos_begin;
+}
+
+sf::Vector2i Stick::getEndPosition() {
+    return pos_end;
 }

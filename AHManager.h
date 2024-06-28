@@ -4,7 +4,9 @@
 #include <SFML/Graphics.hpp>
 #include "Puck.h"
 #include "Stick.h"
+#include "Puck.h"
 #include "AHController.h"
+
 
 class AHManager {
     sf::Vector2i screen_size;

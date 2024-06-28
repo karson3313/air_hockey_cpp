@@ -12,7 +12,7 @@ class AHMultiView {
     sf::Vector2i &offset;
     sf::RectangleShape back, s_up, s_down;
     sf::CircleShape p_shape;
-    sf::Texture background, p_text;
+    sf::Texture background, p_text, s_up_text, s_down_text;
     sf::Text text;
     sf::Font font;
 public:

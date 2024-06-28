@@ -57,6 +57,10 @@ void AHManager::multiplayerMode() {
             controller.play();
         }
             controller.move(time);
+            puck.slide(time);
+            puck.stickCollision(stick_up);
+            puck.stickCollision(stick_down);
+            puck.wallCollision();
             window.clear();
             view.draw(window);
             window.display();

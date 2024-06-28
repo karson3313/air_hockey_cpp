@@ -14,9 +14,10 @@ class Stick {
     sf::Vector2i pos_end;
 public:
     Stick(sf::Vector2i &ssize, sf::Vector2i &ofs, sf::Vector2i beg);
-    sf::Vector2i getSize();
-    sf::Vector2i getBeginPosition();
     void update(Direction dir, sf::Time deltaTime);
+    sf::Vector2i getBeginPosition();
+    sf::Vector2i getEndPosition();
+    sf::Vector2i getSize();
 };
 
 
