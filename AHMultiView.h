@@ -11,9 +11,9 @@ class AHMultiView {
     Stick &stick_down;
     sf::Vector2i &screen_size;
     sf::Vector2i &offset;
-    sf::RectangleShape back, s_up, s_down, back_end;
+    sf::RectangleShape multi_back, s_up, s_down, multi_back_end;
     sf::CircleShape p_shape;
-    sf::Texture background, p_text, s_up_text, s_down_text, background_end;
+    sf::Texture multi_background, p_text, s_up_text, s_down_text, multi_background_end;
     sf::Text text, up_score, down_score;
     sf::Font font;
 public:

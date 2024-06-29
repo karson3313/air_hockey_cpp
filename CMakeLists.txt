@@ -22,8 +22,12 @@ add_executable(AirHockey AHmain.cpp
         Stick.h
         AHMultiView.cpp
         AHMultiView.h
-        AHController.cpp
-        AHController.h
+        AHMultiController.cpp
+        AHMultiController.h
+        AHSingleController.cpp
+        AHSingleController.h
+        AHSingleView.cpp
+        AHSingleView.h
 )
 
 target_link_libraries(AirHockey sfml-graphics)

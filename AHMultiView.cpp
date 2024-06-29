@@ -2,9 +2,9 @@
 
 AHMultiView::AHMultiView(Puck &p, Stick &s_u, Stick &s_d, sf::Vector2i &ssize, sf::Vector2i &ofs) :
 puck(p), stick_up(s_u), stick_down(s_d), screen_size(ssize), offset(ofs) {
-    back.setSize(sf::Vector2f(float(screen_size.x), float(screen_size.y)));
-    background.loadFromFile("../back.png"); //source: Canva.com
-    back.setTexture(&background);
+    multi_back.setSize(sf::Vector2f(float(screen_size.x), float(screen_size.y)));
+    multi_background.loadFromFile("../single_back.png"); //source: Canva.com
+    multi_back.setTexture(&multi_background);
     p_shape.setRadius(float(puck.getSize()));
     p_shape.setPosition(float(screen_size.x/2 - puck.getSize()), float(screen_size.y/2 - puck.getSize()));
     p_text.loadFromFile("../puck.png"); //source: Canva.com
@@ -24,9 +24,9 @@ puck(p), stick_up(s_u), stick_down(s_d), screen_size(ssize), offset(ofs) {
     up_score.setCharacterSize(20);
     down_score.setFont(font);
     down_score.setCharacterSize(20);
-    back_end.setSize(sf::Vector2f(float(screen_size.x), float(screen_size.y)));
-    background_end.loadFromFile("../back_end.png"); //source: Canva.com
-    back_end.setTexture(&background_end);
+    multi_back_end.setSize(sf::Vector2f(float(screen_size.x), float(screen_size.y)));
+    multi_background_end.loadFromFile("../multi_back_end.png"); //source: Canva.com
+    multi_back_end.setTexture(&multi_background_end);
 
 }
 
@@ -38,7 +38,7 @@ void AHMultiView::draw(sf::RenderWindow& window) {
     down_score.setPosition(0, screen_size.y - 40);
     down_score.setString("Blue's score: " + std::to_string(puck.getDownScore()));
     window.draw(down_score);
-    window.draw(back);
+    window.draw(multi_back);
     window.draw(p_shape);
     window.draw(s_up);
     window.draw(s_down);
@@ -56,13 +56,13 @@ void AHMultiView::drawEnd(sf::RenderWindow &window, sf::Time time, sf::Clock clo
         }
         else{
             window.clear();
-            window.draw(back_end);
+            window.draw(multi_back_end);
             for(int temp = 0; temp < scores.size(); temp++){
                 text.setString(std::to_string(int(scores[temp].x)));
-                text.setPosition(((screen_size.x - text.getLocalBounds().width)) / 4, temp*60 + screen_size.y/2 + 20);
+                text.setPosition(190 - text.getLocalBounds().width/2, temp*60 + screen_size.y/2 + 20);
                 window.draw(text);
                 text.setString(std::to_string(scores[temp].y));
-                text.setPosition((screen_size.x - text.getLocalBounds().width) * 3 /4, temp*60 + screen_size.y/2 + 20);
+                text.setPosition(400 - text.getLocalBounds().width/2, temp*60 + screen_size.y/2 + 20);
                 window.draw(text);
             }
         }
@@ -94,7 +94,7 @@ void AHMultiView::counter(sf::RenderWindow &window, sf::Time time, sf::Clock clo
         }
 
         window.clear();
-        window.draw(back);
+        window.draw(multi_back);
         window.draw(p_shape);
         window.draw(s_up);
         window.draw(s_down);
