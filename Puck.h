@@ -19,13 +19,18 @@ class Puck {
     std::random_device random;
     std::mt19937 generator;
     GameState state;
+    int up_score, down_score;
 public:
-    Puck(sf::Vector2i &ssize, sf::Vector2i &ofs);
+    Puck(sf::Vector2i &ssize, sf::Vector2i &ofs, int &up_sc, int &down_sc);
     void slide(sf::Time time);
     void wallCollision();
     void stickCollision(Stick &stick);
+    void goal();
     int getSize() const;
     sf::Vector2f getPosition();
+    GameState getState();
+    int getUpScore();
+    int getDownScore();
 };
 
 

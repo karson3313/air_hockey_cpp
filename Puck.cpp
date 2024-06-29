@@ -1,6 +1,7 @@
 #include "Puck.h"
 
- Puck::Puck(sf::Vector2i &ssize, sf::Vector2i &ofs) : screen_size(ssize), offset(ofs), generator(random()) {
+ Puck::Puck(sf::Vector2i &ssize, sf::Vector2i &ofs, int &up_sc, int &down_sc) :
+ screen_size(ssize), offset(ofs), generator(random()), up_score(up_sc), down_score(down_sc) {
      speed = 300.f;
      position = {float(screen_size.x/2), float(screen_size.y/2)};
      size = 20;
@@ -87,10 +88,77 @@ void Puck::stickCollision(Stick &stick) {
 
 }
 
+void Puck::goal() {
+    if(state == IN_PROGRESS) {
+        //gole
+        if (position.x >= 210 && position.x + 40 <= 390) {
+            if(position.y <= 90) {
+                state = DOWN_WON;
+                down_score++;
+                return;
+            }
+            if (position.y + 40 >= 710) {
+                state = UP_WON;
+                up_score++;
+                return;
+            }
+        }
+
+        //barierki bramek z zewnatrz
+        if (position.x + 40 <= 208 && position.x + 40 >= 214){
+            //lewa gora
+            if(position.y <= 114) {
+                direction.x = -direction.x;
+                position.x = 163;
+            }
+            //lewy dol
+            else if (position.y + 40 >= 686){
+                direction.x = -direction.x;
+                position.x = 163;
+            }
+        }
+        else if (position.x <= 396 && position.x >= 388) {
+            //prawa gora
+            if(position.y <= 114) {
+                direction.x = -direction.x;
+                position.x = 401;
+            }
+            //prawy dol
+            else if(position.y + 40 >= 686){
+                direction.x = -direction.x;
+                position.x = 401;
+            }
+        }
+        //barierki frontalnie
+        else if((position.x + 40 >= 208 && position.x <= 214) || (position.x + 40 <= 396 && position.x >= 388)) {
+            if (position.y <= 114) {
+                direction.y = -direction.y;
+                position.y = 109;
+            }
+            else if (position.y + 40 >= 686) {
+                direction.y = -direction.y;
+                position.y = 651;
+            }
+        }
+    }
+}
+
 int Puck::getSize() const {
     return size;
 }
 
 sf::Vector2f Puck::getPosition() {
     return position;
+}
+
+GameState Puck::getState() {
+    return state;
+}
+
+int Puck::getUpScore() {
+    return up_score;
+}
+
+int Puck::getDownScore() {
+    return down_score;
 }

@@ -2,6 +2,7 @@
 #define AIRHOCKEY_AHMANAGER_H
 #include <SFML/System/Vector2.hpp>
 #include <SFML/Graphics.hpp>
+#include <fstream>
 #include "Puck.h"
 #include "Stick.h"
 #include "Puck.h"
@@ -14,11 +15,16 @@ class AHManager {
     sf::RenderWindow &window;
     sf::RectangleShape st;
     sf::Texture start;
+    int up_score, down_score;
+    bool flag;
+    std::vector <sf::Vector2i> scores;
 public:
     explicit AHManager(sf::RenderWindow& win);
     void startGame();
-    void multiplayerMode();
+    void multiplayerMode(int up_score, int down_score);
     void singleMode();
+    static void readScores(Puck &puck, std::vector<sf::Vector2i> &scores);
+    static void saveScores(Puck &puck, std::vector<sf::Vector2i> &scores);
 };
 
 

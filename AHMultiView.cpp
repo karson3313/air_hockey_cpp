@@ -19,6 +19,14 @@ puck(p), stick_up(s_u), stick_down(s_d), screen_size(ssize), offset(ofs) {
     s_down.setTexture(&s_down_text);
     font.loadFromFile("../mokoto-mokoto-regular-glitch-mark-2-400.ttf"); //source: https://www.freepik.com/font/mokoto
     text.setFont(font);
+    text.setCharacterSize(40);
+    up_score.setFont(font);
+    up_score.setCharacterSize(20);
+    down_score.setFont(font);
+    down_score.setCharacterSize(20);
+    back_end.setSize(sf::Vector2f(float(screen_size.x), float(screen_size.y)));
+    background_end.loadFromFile("../back_end.png"); //source: Canva.com
+    back_end.setTexture(&background_end);
 
 }
 
@@ -26,9 +34,77 @@ void AHMultiView::draw(sf::RenderWindow& window) {
     s_up.setPosition(float(stick_up.getBeginPosition().x), float(stick_up.getBeginPosition().y));
     s_down.setPosition(float(stick_down.getBeginPosition().x), float(stick_down.getBeginPosition().y));
     p_shape.setPosition(puck.getPosition());
+    up_score.setString("Pink's score: " + std::to_string(puck.getUpScore()));
+    down_score.setPosition(0, screen_size.y - 40);
+    down_score.setString("Blue's score: " + std::to_string(puck.getDownScore()));
+    window.draw(down_score);
     window.draw(back);
     window.draw(p_shape);
     window.draw(s_up);
     window.draw(s_down);
+    window.draw(up_score);
     window.display();
+}
+
+void AHMultiView::drawEnd(sf::RenderWindow &window, sf::Time time, sf::Clock clock, std::string result, std::vector<sf::Vector2i> scores) {
+    while (window.isOpen()) {
+        time = clock.getElapsedTime();
+        if (time.asSeconds() >= 0 && time.asSeconds() < 1) {
+            text.setString(result);
+            text.setPosition((screen_size.x - text.getLocalBounds().width) / 2, (screen_size.y - text.getLocalBounds().height) / 2);
+            window.draw(text);
+        }
+        else{
+            window.clear();
+            window.draw(back_end);
+            for(int temp = 0; temp < scores.size(); temp++){
+                text.setString(std::to_string(int(scores[temp].x)));
+                text.setPosition(((screen_size.x - text.getLocalBounds().width)) / 4, temp*60 + screen_size.y/2 + 20);
+                window.draw(text);
+                text.setString(std::to_string(scores[temp].y));
+                text.setPosition((screen_size.x - text.getLocalBounds().width) * 3 /4, temp*60 + screen_size.y/2 + 20);
+                window.draw(text);
+            }
+        }
+        window.display();
+        if (time.asSeconds() >= 5) {
+            break;
+        }
+    }
+}
+
+void AHMultiView::counter(sf::RenderWindow &window, sf::Time time, sf::Clock clock) {
+    while (window.isOpen()) {
+        time = clock.getElapsedTime();
+        if (time.asSeconds() >= 1 && time.asSeconds() < 2) {
+            text.setString("3");
+            text.setPosition((screen_size.x - text.getLocalBounds().width) / 2, (screen_size.y - text.getLocalBounds().height) / 2);
+        }
+        else if (time.asSeconds() >= 2 && time.asSeconds() < 3) {
+            text.setString("2");
+            text.setPosition((screen_size.x - text.getLocalBounds().width) / 2, (screen_size.y - text.getLocalBounds().height) / 2);
+        }
+        else if (time.asSeconds() >= 3 && time.asSeconds() < 4) {
+            text.setString("1");
+            text.setPosition((screen_size.x - text.getLocalBounds().width) / 2, (screen_size.y - text.getLocalBounds().height) / 2);
+        }
+        else if (time.asSeconds() >= 4) {
+            text.setString("GO!");
+            text.setPosition((screen_size.x - text.getLocalBounds().width) / 2, (screen_size.y - text.getLocalBounds().height) / 2);
+        }
+
+        window.clear();
+        window.draw(back);
+        window.draw(p_shape);
+        window.draw(s_up);
+        window.draw(s_down);
+        window.draw(up_score);
+        window.draw(down_score);
+        window.draw(text);
+        window.display();
+
+        if (time.asSeconds() >= 5) {
+            break;
+        }
+    }
 }
