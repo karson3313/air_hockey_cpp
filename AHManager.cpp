@@ -104,7 +104,7 @@ void AHManager::singleMode(int up_score, int down_score) {
     Puck puck(screen_size, offset, up_score, down_score);
     Stick stick_up(screen_size, offset, sf::Vector2i{250, 180});
     Stick stick_down(screen_size, offset, sf::Vector2i{250, screen_size.y-180});
-    AHSingleView view(puck, stick_up, stick_down, screen_size, offset);
+    AHSingleView view(puck, stick_up, stick_down, screen_size);
     window.setFramerateLimit(60);
     sf::Clock clock;
     sf::Time time;

@@ -3,7 +3,7 @@
 AHMultiView::AHMultiView(Puck &p, Stick &s_u, Stick &s_d, sf::Vector2i &ssize) :
 puck(p), stick_up(s_u), stick_down(s_d), screen_size(ssize) {
     multi_back.setSize(sf::Vector2f(float(screen_size.x), float(screen_size.y)));
-    multi_background.loadFromFile("../single_back.png"); //source: Canva.com
+    multi_background.loadFromFile("../multi_back.png"); //source: Canva.com
     multi_back.setTexture(&multi_background);
     p_shape.setRadius(float(puck.getSize()));
     p_shape.setPosition(float(screen_size.x/2 - puck.getSize()), float(screen_size.y/2 - puck.getSize()));
