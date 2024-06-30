@@ -10,13 +10,12 @@
 class AHSingleController {
     Stick &stick_up;
     Stick &stick_down;
-    float stick_up_speed;
     sf::Event &event;
     bool keyPressed[KeyCount];
 public:
     AHSingleController(Stick &s_u, Stick &s_d, sf::Event &e);
     void singlePlay();
-    void aiPlay(Puck &puck, sf::Time time);
+    void aiPlay(Puck &puck);
     void singleMove(sf::Time time);
 };
 

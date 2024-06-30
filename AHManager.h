@@ -23,8 +23,8 @@ public:
     void startGame();
     void multiplayerMode(int up_score, int down_score);
     void singleMode(int up_score, int down_score);
-    static void readScores(Puck &puck, std::vector<sf::Vector2i> &scores, std::string file_name);
-    static void saveScores(Puck &puck, std::vector<sf::Vector2i> &scores, std::string file_name);
+    static void readScores(Puck &puck, std::vector<sf::Vector2i> &scores, const std::string& file_name);
+    static void saveScores(Puck &puck, std::vector<sf::Vector2i> &scores, const std::string& file_name);
 };
 
 

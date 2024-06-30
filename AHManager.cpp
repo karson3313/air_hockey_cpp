@@ -42,7 +42,7 @@ void AHManager::multiplayerMode(int up_score, int down_score) {
     Puck puck(screen_size, offset, up_score, down_score);
     Stick stick_up(screen_size, offset, sf::Vector2i{250, 180});
     Stick stick_down(screen_size, offset, sf::Vector2i{250, screen_size.y-180});
-    AHMultiView view(puck, stick_up, stick_down, screen_size, offset);
+    AHMultiView view(puck, stick_up, stick_down, screen_size);
     window.setFramerateLimit(60);
     sf::Clock clock;
     sf::Time time;
@@ -67,15 +67,18 @@ void AHManager::multiplayerMode(int up_score, int down_score) {
         if(puck.getState() == IN_PROGRESS) {
             controller.multiMove(time);
             puck.slide(time);
+            puck.goal();
             puck.stickCollision(stick_up);
             puck.stickCollision(stick_down);
             puck.wallCollision();
-            puck.goal();
             window.clear();
             view.draw(window);
             window.display();
         }
         else {
+            window.clear();
+            view.draw(window);
+            window.display();
             if(puck.getDownScore() + puck.getUpScore() >=6 && flag){
                 readScores(puck, scores, "../multi_scores.txt");
                 if(puck.getUpScore() > puck.getDownScore())
@@ -122,7 +125,7 @@ void AHManager::singleMode(int up_score, int down_score) {
                 }
             }
             controller.singlePlay();
-            controller.aiPlay(puck, time);
+            controller.aiPlay(puck);
         }
         if(puck.getState() == IN_PROGRESS) {
             controller.singleMove(time);
@@ -158,7 +161,7 @@ void AHManager::singleMode(int up_score, int down_score) {
 
 }
 
-void AHManager::readScores(Puck &puck, std::vector<sf::Vector2i> &scores, std::string file_name) {
+void AHManager::readScores(Puck &puck, std::vector<sf::Vector2i> &scores, const std::string& file_name) {
     float pink, blue;
     std::ifstream read(file_name);
     if(read.is_open()){
@@ -170,13 +173,13 @@ void AHManager::readScores(Puck &puck, std::vector<sf::Vector2i> &scores, std::s
     scores.emplace_back(puck.getUpScore(), puck.getDownScore());
 }
 
-void AHManager::saveScores(Puck &puck, std::vector <sf::Vector2i> &scores, std::string file_name) {
+void AHManager::saveScores(Puck &puck, std::vector <sf::Vector2i> &scores, const std::string& file_name) {
     if (puck.getState() != IN_PROGRESS){
         while(scores.size() >= 5)
             scores.erase(scores.begin());
         std::ofstream save(file_name, std::ios_base::trunc);
-        for(int i = 0; i < scores.size(); ++i ){
-            save << scores[i].x << " " << scores[i].y << std::endl;
+        for(auto & score : scores){
+            save << score.x << " " << score.y << std::endl;
         }
         save.close();
     }

@@ -2,10 +2,12 @@
 
  Puck::Puck(sf::Vector2i &ssize, sf::Vector2i &ofs, int &up_sc, int &down_sc) :
  screen_size(ssize), offset(ofs), generator(random()), up_score(up_sc), down_score(down_sc) {
-     speed = 300.f;
-     position = {float(screen_size.x/2), float(screen_size.y/2)};
+     float centre_x = float(screen_size.x)/2;
+     float centre_y = float(screen_size.y)/2;
+     position = {centre_x, centre_y};
      size = 20;
-     position = sf::Vector2f(screen_size.x / 2.0f, screen_size.y / 2.0f);
+     diameter = 40.0f;
+     position = sf::Vector2f(centre_x, centre_y);
      speed = 400.0f;
      state = IN_PROGRESS;
      float angle;
@@ -28,6 +30,9 @@
          case 3:
              angle = fourth_quarter(generator);
              break;
+         default:
+             angle = M_PI / 6;
+             break;
       }
      direction = sf::Vector2f(std::cos(angle), std::sin(angle));
 }
@@ -38,66 +43,97 @@ void Puck::slide(sf::Time time) {
 }
 
 void Puck::wallCollision(){
+    auto o_x = float(offset.x);
+    auto o_y = float(offset.y);
+    auto s_x = float(screen_size.x);
+    auto s_y = float(screen_size.y);
     if(state == IN_PROGRESS) {
-        if (position.x <= offset.x) {
+        if (position.x <= o_x) {
             direction.x = -direction.x;
-            position.x = offset.x + 5;
+            position.x = o_x + 1;
         }
-        if (position.x + 40 >= screen_size.x - offset.x) {
+        if (position.x + diameter >= s_x - o_x) {
             direction.x = -direction.x;
-            position.x = screen_size.x - offset.x - 45;
+            position.x = s_x - o_x - diameter - 1;
         }
-        if (position.y <= offset.y) {
+        if (position.y <= o_y) {
             direction.y = -direction.y;
-            position.y = offset.y + 5;
+            position.y = o_y + 1;
         }
-        if (position.y + 40 >= screen_size.y - offset.y) {
+        if (position.y + diameter >= s_y - o_y) {
             direction.y = -direction.y;
-            position.y = screen_size.y - offset.y - 45;
+            position.y = s_y - o_y - diameter - 1;
         }
     }
 }
 
 void Puck::stickCollision(Stick &stick) {
-    // zderzenie z boku
-    if (stick.getBeginPosition().y >= position.y && position.y + 40 >= stick.getEndPosition().y){
-        //lewa
-        if(stick.getBeginPosition().x <= position.x + 40 && position.x + 40 <= stick.getEndPosition().x){
-            direction.x = -direction.x;
-            position.x = stick.getBeginPosition().x - 45;
+    float sbp_x = static_cast<float>(stick.getBeginPosition().x);
+    float sbp_y = static_cast<float>(stick.getBeginPosition().y);
+    float sep_x = static_cast<float>(stick.getEndPosition().x);
+    float sep_y = static_cast<float>(stick.getEndPosition().y);
+    //zderzenie od gory lub od dolu
+    if (position.x + diameter >= sbp_x && position.x <= sep_x){
+        //gora
+        if(position.y + diameter >= sbp_y && position.y + diameter < sep_y + 5){
+            direction.y = -direction.y;
+            position.y = sbp_y - diameter - 1;
         }
-            //prawa
-        else if(stick.getEndPosition().x >= position.x && position.x >= stick.getBeginPosition().x){
-            direction.x = -direction.x;
-            position.x = stick.getEndPosition().x - 5;
+            //dol
+        if(position.y <= sep_y && position.y > sbp_y - 5){
+            direction.y = -direction.y;
+            position.y = sep_y + 1;
         }
     }
-    //zderzenie od gory lub od dolu
-  if (stick.getBeginPosition().x <= position.x + 40 && position.x <= stick.getEndPosition().x){
-       //gora
-       if(stick.getBeginPosition().y <= position.y + 40 && position.y + 40 <= stick.getEndPosition().y){
-           direction.y = -direction.y;
-           position.y = stick.getBeginPosition().y - 45;
-       }
-       //dol
-       else if(stick.getEndPosition().y >= position.y && position.y >= stick.getBeginPosition().y){
-           direction.y = -direction.y;
-           position.y = stick.getEndPosition().y - 5;
-       }
-   }
-
+    // zderzenie z boku
+    else if (position.y + float(size) > sbp_y && position.y + float(size) < sep_y){
+        //lewa
+        if(position.x + diameter >= sbp_x && position.x < sbp_x){
+            direction.x = -direction.x;
+            position.x = sbp_x - diameter - 1;
+        }
+            //prawa
+        if(position.x <= sep_x && position.x > sep_x - diameter){
+            direction.x = -direction.x;
+            position.x = sep_x + 1;
+        }
+    }
 }
 
 void Puck::goal() {
     if(state == IN_PROGRESS) {
         //gole
-        if (position.x >= 210 && position.x + 40 <= 390) {
+        if (position.x > 214 && position.x + diameter < 388) {
             if(position.y <= 90) {
                 state = DOWN_WON;
                 down_score++;
                 return;
             }
-            if (position.y + 40 >= 710) {
+            if (position.y + diameter >= 710) {
+                state = UP_WON;
+                up_score++;
+                return;
+            }
+        }
+        if(position.x <= 214 && position.x > 211){
+            if(position.y <= 114) {
+                state = DOWN_WON;
+                down_score++;
+                return;
+            }
+            if (position.y + diameter >= 686) {
+                state = UP_WON;
+                up_score++;
+                return;
+            }
+        }
+        if(position.x + diameter >= 388 && position.x + diameter < 391){
+            if(position.y <= 114) {
+                state = DOWN_WON;
+                down_score++;
+                return;
+            }
+            if (position.y + diameter >= 686) {
                 state = UP_WON;
                 up_score++;
                 return;
@@ -105,39 +141,39 @@ void Puck::goal() {
         }
 
         //barierki bramek z zewnatrz
-        if (position.x + 40 <= 208 && position.x + 40 >= 214){
+        if (position.x + diameter <= 208 && position.x + diameter > 211){
             //lewa gora
             if(position.y <= 114) {
                 direction.x = -direction.x;
-                position.x = 163;
+                position.x = 207 - diameter;
             }
-            //lewy dol
-            else if (position.y + 40 >= 686){
+                //lewy dol
+            else if (position.y + diameter >= 686){
                 direction.x = -direction.x;
-                position.x = 163;
+                position.x = 207 - diameter;
             }
         }
-        else if (position.x <= 396 && position.x >= 388) {
+        else if (position.x <= 396 && position.x > 391) {
             //prawa gora
             if(position.y <= 114) {
                 direction.x = -direction.x;
-                position.x = 401;
+                position.x = 397;
             }
-            //prawy dol
-            else if(position.y + 40 >= 686){
+                //prawy dol
+            else if(position.y + diameter >= 686){
                 direction.x = -direction.x;
-                position.x = 401;
+                position.x = 397;
             }
         }
-        //barierki frontalnie
-        else if((position.x + 40 >= 208 && position.x <= 214) || (position.x + 40 <= 396 && position.x >= 388)) {
+            //barierki frontalnie
+        else if((position.x + diameter > 208 && position.x < 214) || (position.x + diameter < 396 && position.x > 388)) {
             if (position.y <= 114) {
                 direction.y = -direction.y;
-                position.y = 109;
+                position.y = 115;
             }
-            else if (position.y + 40 >= 686) {
+            else if (position.y + diameter >= 686) {
                 direction.y = -direction.y;
-                position.y = 651;
+                position.y = 685 - diameter;
             }
         }
     }
@@ -155,10 +191,10 @@ GameState Puck::getState() {
     return state;
 }
 
-int Puck::getUpScore() {
+int Puck::getUpScore() const {
     return up_score;
 }
 
-int Puck::getDownScore() {
+int Puck::getDownScore() const {
     return down_score;
 }

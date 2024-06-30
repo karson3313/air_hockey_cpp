@@ -11,6 +11,7 @@ enum GameState {IN_PROGRESS, UP_WON, DOWN_WON};
 
 class Puck {
     int size;
+    float diameter;
     float speed;
     sf::Vector2f position;
     sf::Vector2f direction;
@@ -26,11 +27,11 @@ public:
     void wallCollision();
     void stickCollision(Stick &stick);
     void goal();
-    int getSize() const;
+    [[nodiscard]] int getSize() const;
     sf::Vector2f getPosition();
     GameState getState();
-    int getUpScore();
-    int getDownScore();
+    [[nodiscard]] int getUpScore() const;
+    [[nodiscard]] int getDownScore() const;
 };
 
 

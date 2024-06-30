@@ -1,7 +1,7 @@
 #include "AHMultiView.h"
 
-AHMultiView::AHMultiView(Puck &p, Stick &s_u, Stick &s_d, sf::Vector2i &ssize, sf::Vector2i &ofs) :
-puck(p), stick_up(s_u), stick_down(s_d), screen_size(ssize), offset(ofs) {
+AHMultiView::AHMultiView(Puck &p, Stick &s_u, Stick &s_d, sf::Vector2i &ssize) :
+puck(p), stick_up(s_u), stick_down(s_d), screen_size(ssize) {
     multi_back.setSize(sf::Vector2f(float(screen_size.x), float(screen_size.y)));
     multi_background.loadFromFile("../single_back.png"); //source: Canva.com
     multi_back.setTexture(&multi_background);
@@ -35,7 +35,7 @@ void AHMultiView::draw(sf::RenderWindow& window) {
     s_down.setPosition(float(stick_down.getBeginPosition().x), float(stick_down.getBeginPosition().y));
     p_shape.setPosition(puck.getPosition());
     up_score.setString("Pink's score: " + std::to_string(puck.getUpScore()));
-    down_score.setPosition(0, screen_size.y - 40);
+    down_score.setPosition(0, float(screen_size.y - 40));
     down_score.setString("Blue's score: " + std::to_string(puck.getDownScore()));
     window.draw(down_score);
     window.draw(multi_back);
@@ -46,12 +46,12 @@ void AHMultiView::draw(sf::RenderWindow& window) {
     window.display();
 }
 
-void AHMultiView::drawEnd(sf::RenderWindow &window, sf::Time time, sf::Clock clock, std::string result, std::vector<sf::Vector2i> scores) {
+void AHMultiView::drawEnd(sf::RenderWindow &window, sf::Time time, sf::Clock clock, const std::string& result, std::vector<sf::Vector2i> scores) {
     while (window.isOpen()) {
         time = clock.getElapsedTime();
         if (time.asSeconds() >= 0 && time.asSeconds() < 1) {
             text.setString(result);
-            text.setPosition((screen_size.x - text.getLocalBounds().width) / 2, (screen_size.y - text.getLocalBounds().height) / 2);
+            text.setPosition((float(screen_size.x) - text.getLocalBounds().width) / 2, (float(screen_size.y) - text.getLocalBounds().height) / 2);
             window.draw(text);
         }
         else{
@@ -59,10 +59,10 @@ void AHMultiView::drawEnd(sf::RenderWindow &window, sf::Time time, sf::Clock clo
             window.draw(multi_back_end);
             for(int temp = 0; temp < scores.size(); temp++){
                 text.setString(std::to_string(int(scores[temp].x)));
-                text.setPosition(190 - text.getLocalBounds().width/2, temp*60 + screen_size.y/2 + 20);
+                text.setPosition(190 - text.getLocalBounds().width/2, float(temp)*60 + float(screen_size.y)/2 + 20);
                 window.draw(text);
                 text.setString(std::to_string(scores[temp].y));
-                text.setPosition(400 - text.getLocalBounds().width/2, temp*60 + screen_size.y/2 + 20);
+                text.setPosition(400 - text.getLocalBounds().width/2, float(temp)*60 + float(screen_size.y)/2 + 20);
                 window.draw(text);
             }
         }
@@ -78,19 +78,19 @@ void AHMultiView::counter(sf::RenderWindow &window, sf::Time time, sf::Clock clo
         time = clock.getElapsedTime();
         if (time.asSeconds() >= 1 && time.asSeconds() < 2) {
             text.setString("3");
-            text.setPosition((screen_size.x - text.getLocalBounds().width) / 2, (screen_size.y - text.getLocalBounds().height) / 2);
+            text.setPosition((float(screen_size.x) - text.getLocalBounds().width) / 2, (float(screen_size.y) - text.getLocalBounds().height) / 2);
         }
         else if (time.asSeconds() >= 2 && time.asSeconds() < 3) {
             text.setString("2");
-            text.setPosition((screen_size.x - text.getLocalBounds().width) / 2, (screen_size.y - text.getLocalBounds().height) / 2);
+            text.setPosition((float(screen_size.x) - text.getLocalBounds().width) / 2, (float(screen_size.y) - text.getLocalBounds().height) / 2);
         }
         else if (time.asSeconds() >= 3 && time.asSeconds() < 4) {
             text.setString("1");
-            text.setPosition((screen_size.x - text.getLocalBounds().width) / 2, (screen_size.y - text.getLocalBounds().height) / 2);
+            text.setPosition((float(screen_size.x) - text.getLocalBounds().width) / 2, (float(screen_size.y) - text.getLocalBounds().height) / 2);
         }
         else if (time.asSeconds() >= 4) {
             text.setString("GO!");
-            text.setPosition((screen_size.x - text.getLocalBounds().width) / 2, (screen_size.y - text.getLocalBounds().height) / 2);
+            text.setPosition((float(screen_size.x) - text.getLocalBounds().width) / 2, (float(screen_size.y) - text.getLocalBounds().height) / 2);
         }
 
         window.clear();

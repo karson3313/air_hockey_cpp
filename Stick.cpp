@@ -10,11 +10,11 @@ Stick::Stick(sf::Vector2i &ssize, sf::Vector2i &ofs, sf::Vector2i beg) : screen_
 
 void Stick::update(Direction dir, sf::Time time) {
     float distance = speed * time.asSeconds();
-    if (dir == RIGHT && (pos_end.x + int(distance)) <= screen_size.x-offset.x) {
+    if (dir == RIGHT && (pos_end.x + int(distance)) <= screen_size.x-offset.x-41) {
         pos_begin.x += int(distance);
         pos_end.x += int(distance);
     }
-    else if (dir == LEFT && (pos_begin.x - int(distance)) >= offset.x) {
+    else if (dir == LEFT && (pos_begin.x - int(distance)) >= offset.x+41) {
         pos_begin.x -= int(distance);
         pos_end.x -= int(distance);
     }

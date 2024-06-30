@@ -2,7 +2,6 @@
 
 AHSingleController::AHSingleController(Stick &s_u, Stick &s_d, sf::Event &e) : stick_up(s_u), stick_down(s_d), event(e){
     std::fill(std::begin(keyPressed), std::end(keyPressed), false);
-    stick_up_speed = 200.f;
 }
 
 void AHSingleController::singlePlay() {
@@ -20,12 +19,12 @@ void AHSingleController::singlePlay() {
     }
 }
 
-void AHSingleController::aiPlay(Puck &puck, sf::Time time) {
-    if (puck.getPosition().x < stick_up.getBeginPosition().x)
+void AHSingleController::aiPlay(Puck &puck) {
+    if (puck.getPosition().x < float(stick_up.getBeginPosition().x))
         keyPressed[A] = true;
     else
         keyPressed[A] = false;
-    if (puck.getPosition().x + 2 * puck.getSize() > stick_up.getEndPosition().x)
+    if (puck.getPosition().x + 2 * puck.getSize() > float(stick_up.getEndPosition().x))
         keyPressed[D] = true;
     else
         keyPressed[D] = false;
